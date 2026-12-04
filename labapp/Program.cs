@@ -1,20 +1,32 @@
+using labapp.Data;
 using labapp.Filters;
 using labapp.Infrastructure;
+using labapp.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace labapp;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddControllersWithViews(o => o.Filters.Add<GlobalExceptionFilter>());
 
+        builder.Services.AddDbContext<AppDbContext>(o =>
+            o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddScoped<IBookService, BookService>();
+
         builder.Services.AddSingleton<RequestStats>();
         builder.Services.AddScoped<LogActionFilter>();
 
         var app = builder.Build();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await db.Database.MigrateAsync();
+        }
 
         app.UseMiddleware<RequestTimingMiddleware>();
 

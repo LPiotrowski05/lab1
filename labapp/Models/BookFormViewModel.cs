@@ -4,12 +4,15 @@ namespace labapp.Models;
 
 public class BookFormViewModel : IValidatableObject
 {
+    public int Id { get; set; }
+
     [Required(ErrorMessage = "Tytuł jest wymagany")]
     [StringLength(200, MinimumLength = 2, ErrorMessage = "Tytuł: 2–200 znaków")]
     [Display(Name = "Tytuł")]
     public string Title { get; set; } = "";
 
     [Required(ErrorMessage = "ISBN jest wymagany"), Isbn]
+    [StringLength(20, ErrorMessage = "ISBN: maksymalnie 20 znaków")]
     [Display(Name = "ISBN")]
     public string Isbn { get; set; } = "";
 
@@ -26,6 +29,7 @@ public class BookFormViewModel : IValidatableObject
     public decimal Price { get; set; }
 
     [Required(ErrorMessage = "Autor jest wymagany")]
+    [StringLength(200)]
     [Display(Name = "Autor")]
     public string Author { get; set; } = "";
 

@@ -1,6 +1,10 @@
-@model List<Book>
+@using labapp.Services
+@model PagedResult<Book>
 @{
     ViewData["Title"] = "Książki";
+    string curSort = ViewBag.Sort as string ?? "title";
+    string curDir = ViewBag.Dir as string ?? "asc";
+    string NextDir(string col) => curSort == col && curDir == "asc" ? "desc" : "asc";
 }
 
 @section Styles {
@@ -10,16 +14,44 @@
 }
 
 <h2>Książki</h2>
-<a asp-action="Create" class="btn btn-primary mb-3">+ Dodaj książkę</a>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj książkę</a>
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Tytuł lub ISBN" />
+        <button class="btn btn-outline-secondary">Szukaj</button>
+    </form>
+</div>
+
 <table class="table">
-    <thead><tr><th>Tytuł</th><th>Autor</th><th>Rok</th><th>Cena</th></tr></thead>
+    <thead>
+        <tr>
+            <th><a asp-action="Index" asp-route-sort="title" asp-route-dir="@NextDir("title")" asp-route-search="@ViewBag.Search">Tytuł</a></th>
+            <th>Autor</th>
+            <th><a asp-action="Index" asp-route-sort="date" asp-route-dir="@NextDir("date")" asp-route-search="@ViewBag.Search">Rok</a></th>
+            <th><a asp-action="Index" asp-route-sort="price" asp-route-dir="@NextDir("price")" asp-route-search="@ViewBag.Search">Cena</a></th>
+            <th>Akcje</th>
+        </tr>
+    </thead>
     <tbody>
-    @foreach (var b in Model)
+    @foreach (var b in Model.Items)
     {
         <partial name="_BookRow" model="b" />
     }
     </tbody>
 </table>
+
+<nav>
+    <ul class="pagination">
+    @for (var p = 1; p <= Model.TotalPages; p++)
+    {
+        <li class="page-item @(p == Model.Page ? "active" : "")">
+            <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-pageSize="@Model.PageSize"
+               asp-route-search="@ViewBag.Search" asp-route-sort="@ViewBag.Sort" asp-route-dir="@ViewBag.Dir">@p</a>
+        </li>
+    }
+    </ul>
+</nav>
 
 @section Scripts {
     <script>
@@ -28,5 +60,5 @@
 }
 
 @section Footer {
-    <span> | Liczba książek: @Model.Count</span>
+    <span> | Liczba książek: @Model.TotalCount</span>
 }

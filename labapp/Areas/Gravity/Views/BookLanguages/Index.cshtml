@@ -1,0 +1,36 @@
+@model PagedResult<LanguageRow>
+@{
+    ViewData["Title"] = "Języki (Gravity)";
+}
+
+<h2>Języki (Gravity)</h2>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj</a>
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Szukaj" />
+        <button class="btn btn-outline-secondary">Szukaj</button>
+    </form>
+</div>
+
+<p class="text-muted">Znaleziono: @Model.TotalCount</p>
+
+<table class="table table-sm">
+    <thead><tr><th>Kod</th><th>Język</th><th>Książek</th><th>Akcje</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Items)
+    {
+        <tr>
+            <td>@r.LanguageCode</td>
+            <td>@r.LanguageName</td>
+            <td>@r.BookCount</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@r.LanguageId">Edytuj</a> |
+                <a asp-action="Delete" asp-route-id="@r.LanguageId">Usuń</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<partial name="_Pager" model="new PagerModel(Model.Page, Model.TotalPages, (string?)ViewBag.Search)" />

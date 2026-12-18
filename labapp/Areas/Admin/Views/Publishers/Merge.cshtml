@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Scalanie wydawców";
+}
+
+<h2>Scalanie zdublowanych wydawców</h2>
+<p class="text-muted">Książki wydawcy „z” przechodzą do wydawcy „do”, a wydawca „z” jest usuwany (w jednej transakcji).
+   Przykład: 885 → 884 (Harpercollins Childrens Books → Harpercollins Children's Books).</p>
+
+<form asp-action="Merge" method="post" class="row g-2">
+    <div class="col-auto">
+        <label class="form-label">Id wydawcy do usunięcia</label>
+        <input name="fromId" type="number" class="form-control" value="885" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Id wydawcy docelowego</label>
+        <input name="toId" type="number" class="form-control" value="884" />
+    </div>
+    <div class="col-auto align-self-end"><button class="btn btn-danger">Scal</button></div>
+</form>

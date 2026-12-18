@@ -1,0 +1,13 @@
+@model Author
+@{
+    ViewData["Title"] = "Usuń";
+}
+
+<h2>Usunąć rekord?</h2>
+<p><strong>@Model.AuthorName</strong></p>
+<p class="text-muted">Powiązanych książek: @ViewBag.BookCount</p>
+
+<form asp-action="Delete" asp-route-id="@Model.AuthorId" method="post">
+    <button class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

@@ -1,0 +1,24 @@
+@model BookLanguage
+@{
+    ViewData["Title"] = "Dodaj";
+}
+
+<h2>Dodaj</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="LanguageCode" class="form-label"></label>
+        <input asp-for="LanguageCode" class="form-control" />
+        <span asp-validation-for="LanguageCode" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LanguageName" class="form-label"></label>
+        <input asp-for="LanguageName" class="form-control" />
+        <span asp-validation-for="LanguageName" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

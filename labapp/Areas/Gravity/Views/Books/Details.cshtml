@@ -1,0 +1,45 @@
+@model Book
+@{
+    ViewData["Title"] = "Szczegóły książki";
+}
+
+<h2>@Model.Title</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">ISBN-13</dt><dd class="col-sm-9">@Model.Isbn13</dd>
+    <dt class="col-sm-3">Język</dt><dd class="col-sm-9">@Model.Language?.LanguageName</dd>
+    <dt class="col-sm-3">Wydawca</dt><dd class="col-sm-9">@Model.Publisher?.PublisherName</dd>
+    <dt class="col-sm-3">Liczba stron</dt><dd class="col-sm-9">@Model.NumPages</dd>
+    <dt class="col-sm-3">Data wydania</dt><dd class="col-sm-9">@Model.PublicationDate?.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">Autorzy</dt>
+    <dd class="col-sm-9">
+        @if (!Model.Authors.Any())
+        {
+            <span class="text-muted">brak autora w bazie</span>
+        }
+        else
+        {
+            <ul>
+            @foreach (var a in Model.Authors)
+            {
+                var others = a.Books.Where(b => b.BookId != Model.BookId).Take(5).ToList();
+                <li>
+                    @a.AuthorName
+                    @if (others.Any())
+                    {
+                        <ul>
+                        @foreach (var o in others)
+                        {
+                            <li><a asp-action="Details" asp-route-id="@o.BookId">@o.Title</a></li>
+                        }
+                        </ul>
+                    }
+                </li>
+            }
+            </ul>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-primary">Edytuj</a>
+<a asp-action="Index" class="btn btn-secondary">Wróć do listy</a>

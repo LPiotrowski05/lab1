@@ -482,5 +482,6 @@ $RECYCLE.BIN/
 *.swp
 
 *.db
+!labapp/App_Data/gravity.db
 *.db-shm
 *.db-wal

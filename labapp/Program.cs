@@ -1,5 +1,6 @@
 using labapp.Data;
 using labapp.Filters;
+using labapp.Gravity.Data;
 using labapp.Infrastructure;
 using labapp.Services;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +18,10 @@ public class Program
         builder.Services.AddDbContext<AppDbContext>(o =>
             o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
         builder.Services.AddScoped<IBookService, BookService>();
+        
+        builder.Services.AddDbContext<GravityContext>(o =>
+    o.UseSqlite(builder.Configuration.GetConnectionString("Gravity")));
+        builder.Services.AddScoped<PublisherReportRepository>();
 
         builder.Services.AddSingleton<RequestStats>();
         builder.Services.AddScoped<LogActionFilter>();
@@ -56,6 +61,8 @@ public class Program
 
         app.MapControllerRoute("docs", "docs/{*path}",
             new { controller = "Home", action = "Docs" });
+
+        app.MapAreaControllerRoute("gravity-area", "Gravity", "Gravity/{controller=Books}/{action=Index}/{id?}");
 
         app.MapControllerRoute("admin-area", "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 

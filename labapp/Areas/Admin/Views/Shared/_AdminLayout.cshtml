@@ -15,6 +15,7 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Authors" asp-action="Index">Autorzy</a></li>
+                <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Publishers" asp-action="Merge">Scalanie wydawców</a></li>
             </ul>
             <a class="nav-link text-light" asp-area="" asp-controller="Book" asp-action="Index">← Sklep</a>
         </div>
@@ -23,6 +24,10 @@
         @if (TempData["Success"] is string ok)
         {
             <div class="alert alert-success">@ok</div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="alert alert-danger">@err</div>
         }
         @RenderBody()
     </main>

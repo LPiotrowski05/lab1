@@ -1,0 +1,41 @@
+@model PagedResult<Book>
+@{
+    ViewData["Title"] = "Gravity – Książki";
+}
+
+<h2>Książki (Gravity)</h2>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Dodaj książkę</a>
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Tytuł lub autor" />
+        <button class="btn btn-outline-secondary">Szukaj</button>
+    </form>
+</div>
+
+<p class="text-muted">Znaleziono: @Model.TotalCount</p>
+
+<table class="table table-sm">
+    <thead>
+        <tr><th>Tytuł</th><th>Autorzy</th><th>Wydawca</th><th>Język</th><th>Rok</th><th>Akcje</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@string.Join(", ", item.Authors.Select(a => a.AuthorName))</td>
+            <td>@item.Publisher?.PublisherName</td>
+            <td>@item.Language?.LanguageName</td>
+            <td>@item.PublicationDate?.Year</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.BookId">Szczegóły</a> |
+                <a asp-action="Edit" asp-route-id="@item.BookId">Edytuj</a> |
+                <a asp-action="Delete" asp-route-id="@item.BookId">Usuń</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<partial name="_Pager" model="new PagerModel(Model.Page, Model.TotalPages, (string?)ViewBag.Search)" />

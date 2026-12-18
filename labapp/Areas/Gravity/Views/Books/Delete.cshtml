@@ -1,0 +1,13 @@
+@model Book
+@{
+    ViewData["Title"] = "Usuń książkę";
+}
+
+<h2>Usunąć książkę?</h2>
+<p>Czy na pewno chcesz usunąć „@Model.Title” (@Model.Publisher?.PublisherName)?</p>
+<p class="text-muted">Powiązania z autorami zostaną usunięte, autorzy pozostaną w bazie.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.BookId" method="post">
+    <button class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
